@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación Maratón</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffd6e0, #fce1ff, #d6f0ff, #fff5d6);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding: 50px;
+      color: #333;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #444;
+      text-shadow: 2px 2px #fff;
+    }
+    button {
+      font-size: 1.2em;
+      padding: 15px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #siBtn {
+      background: linear-gradient(45deg, #a8edea, #fed6e3);
+      color: #222;
+      animation: pulse 2s infinite;
+    }
+    #noBtn {
+      background: linear-gradient(45deg, #ff9a9e, #fecfef);
+      color: #222;
+    }
+    #frases {
+      margin-top: 30px;
+      font-size: 1.3em;
+      color: #111;
+      animation: fadeIn 1s ease-in-out;
+    }
+    #celebracion {
+      display: none;
+      font-size: 3em;
+      margin-top: 40px;
+      color: #ff69b4;
+      animation: fiesta 2s infinite;
+    }
+
+    /* Animaciones */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes vibrar {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fiesta {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(5deg); }
+      50% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .confeti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      opacity: 0.8;
+      border-radius: 50%;
+      animation: caer 3s linear forwards;
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎬🍿 Te invito a una maratón de series y películas esta noche ¿Aceptas?</h1>
+  <div>
+    <button id="siBtn">Sí 😍</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+  <div id="frases"></div>
+  <div id="celebracion">🎉🎊🚀 YUPIIII 🚀🎊🎉</div>
+
+  <script>
+    const siBtn = document.getElementById('siBtn');
+    const noBtn = document.getElementById('noBtn');
+    const frasesDiv = document.getElementById('frases');
+    const celebracion = document.getElementById('celebracion');
+
+    const frases = [
+      "¡Por favor di que sí! 🙏",
+      "Anda, será divertido 😁",
+      "No me digas que no 😢",
+      "¡Di que sí, anda! 🤗",
+      "¡Vamos, será genial! 🎉"
+    ];
+
+    let contador = 0;
+
+    noBtn.addEventListener('click', () => {
+      let currentSize = parseFloat(window.getComputedStyle(siBtn).fontSize);
+      siBtn.style.fontSize = (currentSize + 15) + "px";
+      siBtn.style.padding = (parseFloat(window.getComputedStyle(siBtn).padding) + 8) + "px";
+
+      siBtn.style.animation = "vibrar 0.5s, pulse 2s infinite";
+      siBtn.style.background = linear-gradient(45deg, hsl(${Math.random()*360}, 80%, 85%), hsl(${Math.random()*360}, 90%, 90%));
+
+      if (contador < frases.length) {
+        frasesDiv.innerHTML += <p>${frases[contador]}</p>;
+        contador++;
+      } else {
+        frasesDiv.innerHTML += <p>¡Ya no tienes escapatoria! 😜</p>;
+      }
+
+      if (currentSize > 120) {
+        siBtn.style.fontSize = "180px";
+        siBtn.innerText = "¡SÍ! 🎉";
+      }
+    });
+
+    siBtn.addEventListener('click', () => {
+      celebracion.style.display = "block";
+      celebracion.innerHTML = "🎉🎊🚀 YUPIIII 🚀🎊🎉";
+      lanzarConfeti();
+    });
+
+    function lanzarConfeti() {
+      for (let i = 0; i < 50; i++) {
+        const confeti = document.createElement("div");
+        confeti.classList.add("confeti");
+        confeti.style.left = Math.random() * window.innerWidth + "px";
+        confeti.style.backgroundColor = hsl(${Math.random()*360}, 80%, 70%);
+        confeti.style.animationDuration = (2 + Math.random()*3) + "s";
+        document.body.appendChild(confeti);
+
+        setTimeout(() => {
+          confeti.remove();
+        }, 5000);
+      }
+    }
+  </script>
+</body>
+</html>
